@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGV-Connect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #e8f5e8;  /* Light green background */
+        }
+        header {
+            background-color: #2e7d32;  /* Dark green */
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+        h1 {
+            margin: 10px 0;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+            opacity: 0;
+            animation: fadeIn 1s ease-in forwards;
+        }
+        #about {
+            padding: 40px;  /* Extra padding for detailed content */
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        section:nth-child(1) { animation-delay: 0.2s; }
+        section:nth-child(2) { animation-delay: 0.4s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.8s; }
+        section:nth-child(5) { animation-delay: 1s; }
+        section:nth-child(6) { animation-delay: 1.2s; }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2e7d32;  /* Dark green for headings */
+        }
+        h3 {
+            color: #2e7d32;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border: 2px solid #2e7d32;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f9fbe5;
+        }
+        input[type="email"], input[type="password"], input[type="text"] {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2e7d32;  /* Dark green buttons */
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #1b5e20;  /* Darker green on hover */
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #c8e6c9;  /* Light green for table headers */
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f1f8e9;  /* Very light green for even rows */
+        }
+        .completed {
+            color: green;
+            font-weight: bold;
+            background-color: #c8e6c9;
+            border-radius: 5px;
+            padding: 5px;
+        }
+        .pending {
+            color: orange;
+            font-weight: bold;
+            background-color: #fff3cd;
+            border-radius: 5px;
+            padding: 5px;
+        }
+        .failed {
+            color: red;
+            font-weight: bold;
+            background-color: #f8d7da;
+            border-radius: 5px;
+            padding: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #2e7d32;  /* Dark green footer */
+            color: white;
+            margin-top: 40px;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        #stats div {
+            flex: 1;
+            margin: 0 10px;
+        }
+        #about ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        #about li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        #about li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        #about p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HGV-CONNECT</h1>
+    <nav>
+        <a href="#welcome">Home</a>
+        <a href="#about">About</a>
+        <a href="#employee-login">Employee Login</a>
+        <a href="#contractor-login">Contractor Login</a>
+        <a href="#payment-history">Payment History</a>
+    </nav>
+</header>
+
+<!-- Welcome Section -->
+<section id="welcome">
+    <h2>Welcome to HGV-Connect</h2>
+    <p style="text-align: center; font-size: 18px; color: #2e7d32;">Your trusted platform for Heavy Goods Vehicle management, contractor coordination, and seamless payments.</p>
+</section>
+
+<!-- Quick Stats -->
+<section id="stats">
+    <h2>Quick Stats</h2>
+    <div style="display: flex; justify-content: space-around; text-align: center;">
+        <div style="background-color: #c8e6c9; padding: 20px; border-radius: 10px;">
+            <h3 style="color: #2e7d32;">Total Payments</h3>
+            <p style="font-size: 24px; margin: 0;">12</p>
+        </div>
+        <div style="background-color: #c8e6c9; padding: 20px; border-radius: 10px;">
+            <h3 style="color: #2e7d32;">Completed</h3>
+            <p style="font-size: 24px; margin: 0;">7</p>
+        </div>
+        <div style="background-color: #c8e6c9; padding: 20px; border-radius: 10px;">
+            <h3 style="color: #2e7d32;">Pending</h3>
+            <p style="font-size: 24px; margin: 0;">3</p>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <h2>About HGV-Connect</h2>
+    
+    <h3>Mission and Vision</h3>
+    <p>HGV-Connect is dedicated to transforming logistics and payment management for Heavy Goods Vehicle (HGV) owners, contractors, and employees throughout India. The platform harnesses technology to connect independent operators, companies, and transporters, simplifying business operations and empowering users with real-time data.</p>
+    
+    <h3>What Sets Us Apart</h3>
+    <ul>
+        <li>Tech-first approach: Integrates with enterprise resource planning (ERP) systems and mobile apps to provide seamless truck booking, digital payment solutions, and cargo tracking.</li>
+        <li>Reliability: Empowers users to book loads or lorries with zero commission fees, verify transporter credentials, and guarantee transparent transactions across the marketplace.</li>
+        <li>Pan-India Coverage: Provides logistics services throughout India, including metro cities, Tier 2/3 towns, and rural routes, enabling business expansion and efficient movement of goods.</li>
+        <li>Customer Support: Offers dedicated account managers and 24×7 support, ensuring rapid query resolution and high user satisfaction.</li>
+    </ul>
+    
+    <h3>Core Features</h3>
+    <ul>
+        <li>Secure login portals for employees and contractors, with role-based access.</li>
+        <li>Real-time payment tracking and searchable payment history with Indian rupee settlements.</li>
+        <li>Coordination of schedules, vehicle assignments, and delivery status across a vast transport network.</li>
+        <li>Advanced search/filter functions for transaction records and compliance monitoring.</li>
+        <li>Responsive interface for mobile devices, tablets, and desktops.</li>
+    </ul>
+    
+    <h3>Industry Solutions</h3>
+    <ul>
+        <li>Fleet Management: Allows HGV owners to manage vehicles, monitor location, fuel use, and maintenance schedules.</li>
+        <li>Freight Booking: Enables quick and hassle-free truck and lorry booking for full truckload (FTL) and part truckload (PTL) deliveries.</li>
+        <li>Partner Network: Connects users with thousands of verified transporters and hundreds of thousands of trucks nationwide, fostering a trusted business ecosystem.</li>
+        <li>Integrated Payments: Facilitates fast, secure payments with status notifications (completed, pending, and failed) for clarity and dispute reduction.</li>
+    </ul>
+    
+    <h3>User Benefits</h3>
+    <ul>
+        <li>Saves time and cost versus traditional logistics by streamlining procurement, booking, and payment into a unified digital platform.</li>
+        <li>Enhances transparency, reducing fraud and errors in fleet contracting and transactions.</li>
+        <li>Supports documentation compliance and GST-verified transporters for regulatory assurance.</li>
+    </ul>
+    
+    <h3>For Whom?</h3>
+    <p>SMEs, corporations, fleet operators, contractors, drivers, and logistics managers seeking an easy, reliable way to manage transport and payments across India.</p>
+    
+    <h3>Commitment</h3>
+    <p>HGV-Connect’s ongoing commitment is to improve logistics efficiency, reduce operational headaches, and drive success for every stakeholder in the Indian transportation sector.</p>
+</section>
+
+<!-- Employee Login -->
+<section id="employee-login">
+    <h2>Employee Login</h2>
+    <form id="employeeForm">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+</section>
+
+<!-- Contractor Login -->
+<section id="contractor-login">
+    <h2>Contractor Login</h2>
+    <form id="contractorForm">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+</section>
+
+<!-- Payment History -->
+<section id="payment-history">
+    <h2>Payment History</h2>
+    <input type="text" id="searchInput" placeholder="Search payments...">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Contractor</th>
+                <th>HGV Owner</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>2025-10-16</td>
+                <td>Radhika Sharma</td>
+                <td>Rajesh Kumar</td>
+                <td>₹4500</td>
+                <td class="completed">Completed</td>
+            </tr>
+            <tr>
+                <td>2025-10-15</td>
+                <td>Amit Patel</td>
+                <td>Sanjay Mehta</td>
+                <td>₹3200</td>
+                <td class="pending">Pending</td>
+            </tr>
+            <tr>
+                <td>2025-10-14</td>
+                <td>Simran Kaur</td>
+                <td>Vikram Singh</td>
+                <td>₹5000</td>
+                <td class="completed">Completed</td>
+            </tr>
+            <tr>
+                <td>2025-10-13</td>
+                <td>Karan Desai</td>
+                <td>Arun Reddy</td>
+                <td>₹2800</td>
+                <td class="failed">Failed</td>
+            </tr>
+            <tr>
+                <td>2025-10-12</td>
+                <td>Priya Gupta</td>
+                <td>Sanjay Mehta</td>
+                <td>₹6000</td>
+                <td class="completed">Completed</td>
+            </tr>
+            <tr>
+                <td>2025-10-11</td>
+                <td>Ravi Joshi</td>
+                <td>Rajesh Kumar</td>
+                <td>₹3500</td>
+                <td class="pending">Pending</td>
+            </tr>
+            <tr>
+                <td>2025-10-10</td>
+                <td>Neha Iyer</td>
+                <td>Vikram Singh</td>
+                <td>₹4700</td>
+                <td class="completed">Completed</td>
+            </tr>
+            <tr>
+                <td>2025-10-09</td>
+                <td>Shiv Kumar</td>
+                <td>Arun Reddy</td>
+                <td>₹2900</td>
+                <td class="failed">Failed</td>
+            </tr>
+            <tr>
+                <td>2025-10-08</td>
+                <td>Anita Nair</td>
+                <td>Rohit Bansal</td>
+                <td>₹4200</td>
+                <td class="completed">Completed</td>
+            </tr>
+            <tr>
+                <td>2025-10-07</td>
+                <td>Vikash Yadav</td>
+                <td>Meera Devi</td>
+                <td>₹3800</td>
+                <td class="pending">Pending</td>
+            </tr>
+            <tr>
+                <td>2025-10-06</td>
+                <td>Sneha Rao</td>
+                <td>Rajesh Kumar</td>
+                <td>₹5500</td>
+                <td class="completed">Completed</td>
+            </tr>
+            <tr>
+                <td>2025-10-05</td>
+                <td>Mohit Singh</td>
+                <td>Sanjay Mehta</td>
+                <td>₹3100</td>
+                <td class="completed">Completed</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<footer>
+    &copy; 2025 HGV-Connect. All Rights Reserved.
+</footer>
+
+<script>
+    // Form submissions
+    document.getElementById('employeeForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        alert("Employee login submitted!");
+    });
+
+    document.getElementById('contractorForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        alert("Contractor login submitted!");
+    });
+
+    // Search functionality for payment table
+    document.getElementById("searchInput").addEventListener("keyup", function() {
+        var input = document.getElementById("searchInput");
+        var filter = input.value.toUpperCase();
+        var table = document.querySelector("#payment-history table");
+        var tr = table.getElementsByTagName("tr");
+        for (var i = 1; i < tr.length; i++) {
+            var td = tr[i].getElementsByTagName("td");
+            var found = false;
+            for (var j = 0; j < td.length; j++) {
+                if (td[j] && td[j].innerHTML.toUpperCase().indexOf(filter) > -1) {
+                    found = true;
+                    break;
+                }
+            }
+            tr[i].style.display = found ? "" : "none";
+        }
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
